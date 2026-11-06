@@ -12,9 +12,9 @@ namespace BeatLeader.UI.Hub {
     internal class BeatmapCharacteristicPanel : ReactiveComponent {
         #region Construct
 
-        public event Action<BeatmapCharacteristicSO>? CharacteristicSelectedEvent;
+        public event Action<BeatmapCharacteristic>? CharacteristicSelectedEvent;
 
-        private BsSegmentedControl<BeatmapCharacteristicSO?> _segmentedControl = null!;
+        private BsSegmentedControl<BeatmapCharacteristic?> _segmentedControl = null!;
         private Label _emptyLabel = null!;
 
         protected override GameObject Construct() {
@@ -25,7 +25,7 @@ namespace BeatLeader.UI.Hub {
                     },
 
                     Children = {
-                        new BsSegmentedControl<BeatmapCharacteristicSO?> {
+                        new BsSegmentedControl<BeatmapCharacteristic?> {
                             FlexController = {
                                 Padding = 1f
                             },
@@ -37,9 +37,11 @@ namespace BeatLeader.UI.Hub {
                             },
 
                             Enabled = false,
-                            Items = new Dictionary<BeatmapCharacteristicSO?, BsSegmentedControlItem>(),
+                            Items = new Dictionary<BeatmapCharacteristic?, BsSegmentedControlItem>(),
                             Key = null,
-                            OnKeyChanged = x => CharacteristicSelectedEvent?.Invoke(x!)
+                            OnKeyChanged = x => {
+                                if (x.HasValue) CharacteristicSelectedEvent?.Invoke(x.Value);
+                            }
                         }.Bind(ref _segmentedControl),
 
                         new Label {
@@ -62,14 +64,15 @@ namespace BeatLeader.UI.Hub {
 
         #region SetData
 
-        public void SetData(IReadOnlyList<BeatmapCharacteristicSO>? characteristics) {
+        public void SetData(IReadOnlyList<BeatmapCharacteristic>? characteristics) {
             _emptyLabel.Enabled = characteristics == null;
             _segmentedControl.Enabled = characteristics != null;
 
             if (characteristics != null) {
+                var collection = SongCore.Loader.beatmapCharacteristicCollection;
                 _segmentedControl.Items = characteristics.ToDictionary(
-                    static x => (BeatmapCharacteristicSO?)x,
-                    static x => new BsSegmentedControlItem(null, x.icon)
+                    static x => (BeatmapCharacteristic?)x,
+                    x => new BsSegmentedControlItem(null, collection.GetBeatmapCharacteristicIcon(x))
                 );
 
                 _segmentedControl.Key = characteristics[0];
