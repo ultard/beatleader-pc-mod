@@ -44,9 +44,13 @@ namespace BeatLeader.Interop {
             if (!IsInstalled) {
                 throw new InvalidOperationException("Heck is not installed");
             }
+            // Since 1.45.3 the game mode is the GameMode enum instead of a free form string
+            object gameModeArg = _startParametersConstructor.GetParameters()[0].ParameterType == typeof(GameMode)
+                ? GameMode.Solo
+                : gameMode;
             return _startParametersConstructor.Invoke(
                 new object?[] {
-                    gameMode,
+                    gameModeArg,
                     beatmapKey,
                     beatmapLevel,
                     overrideEnvironmentSettings,

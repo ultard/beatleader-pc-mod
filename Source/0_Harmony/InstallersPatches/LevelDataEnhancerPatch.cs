@@ -9,7 +9,7 @@ namespace BeatLeader
 
     class LevelDataEnhancerPatch {
         public static void Postfix(
-        string gameMode,
+        GameMode gameMode,
         ref BeatmapKey beatmapKey,
         BeatmapLevel beatmapLevel,
         OverrideEnvironmentSettings? overrideEnvironmentSettings,
@@ -21,7 +21,7 @@ namespace BeatLeader
         EnvironmentsListModel environmentsListModel) {
             Plugin.Log.Debug($"LevelDataEnhancerPatch.postfix {beatmapKey.levelId} {beatmapLevel.songName}");
 
-            string environmentName = beatmapLevel.GetEnvironmentName(beatmapKey.characteristic, beatmapKey.difficulty);
+            string environmentName = beatmapLevel.GetEnvironmentName(beatmapKey);
 
             if (overrideEnvironmentSettings?.overrideEnvironments == true) {
                 environmentName = overrideEnvironmentSettings

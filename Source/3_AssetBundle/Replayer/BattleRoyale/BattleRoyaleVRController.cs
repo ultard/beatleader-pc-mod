@@ -15,7 +15,7 @@ namespace BeatLeader {
             _saberTrail._whiteSectionMaxDuration = 0.001f;
             _saberTrail._samplingFrequency = 120;
             _saberTrail._granularity = 45;
-            _saberTrail.Setup(coreColor, _movementData);
+            _saberTrail.Setup(coreColor, _movementData, SaberType.SaberA);
 
             // Disabling so the trail won't initialize until turned back on
             _saberTrail.enabled = false;
@@ -43,7 +43,7 @@ namespace BeatLeader {
             set {
                 if (coreColor == value) return;
                 coreColor = value;
-                _saberTrail.Setup(value, _movementData);
+                _saberTrail.Setup(value, _movementData, SaberType.SaberA);
                 SetPropertyBlockDirty();
             }
         }

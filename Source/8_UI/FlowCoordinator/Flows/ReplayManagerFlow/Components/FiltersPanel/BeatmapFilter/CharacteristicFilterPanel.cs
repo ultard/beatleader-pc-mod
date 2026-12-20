@@ -39,7 +39,7 @@ namespace BeatLeader.UI.Hub {
         }
 
         public void SetBeatmapLevel(BeatmapLevel? level) {
-            _characteristicPanel.SetData(level?.GetCharacteristics().ToArray());
+            _characteristicPanel.SetData(level?.GetCharacteristics(GameplayType.BeatSaber).ToArray());
         }
 
         protected override void OnInitialize() {

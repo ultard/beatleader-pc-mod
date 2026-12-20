@@ -45,7 +45,7 @@ namespace BeatLeader.UI.Hub {
 
         public void SetCharacteristic(BeatmapCharacteristic characteristic) {
             _characteristic = characteristic;
-            var sets = _beatmapLevel?.GetDifficulties(characteristic).ToArray();
+            var sets = _beatmapLevel?.GetDifficulties(GameplayType.BeatSaber, characteristic).ToArray();
             _difficultyPanel.SetData(sets);
         }
 
