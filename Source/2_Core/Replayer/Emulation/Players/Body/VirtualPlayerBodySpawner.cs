@@ -90,7 +90,17 @@ namespace BeatLeader.Replayer.Emulation {
 
         #region Impl
 
-        public bool BodyHeadsVisible { get; set; }
+        public bool BodyHeadsVisible {
+            get => _bodyHeadsVisible;
+            set {
+                _bodyHeadsVisible = value;
+                foreach (var adapter in _spawnedAdapters) {
+                    adapter.Avatar.SetHeadVisible(value);
+                }
+            }
+        }
+
+        private bool _bodyHeadsVisible = true;
 
         private readonly List<VirtualPlayerBodyAdapter> _spawnedAdapters = new();
 
@@ -108,6 +118,7 @@ namespace BeatLeader.Replayer.Emulation {
                 BodySettings.RequireConfig<BattleRoyaleBodySettings>();
 
             adapter.ApplySettings(config);
+            avatar.SetHeadVisible(_bodyHeadsVisible);
 
             return adapter;
         }

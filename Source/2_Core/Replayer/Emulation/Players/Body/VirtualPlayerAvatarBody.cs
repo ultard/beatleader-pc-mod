@@ -64,8 +64,21 @@ namespace BeatLeader.Replayer.Emulation {
             _avatarController.SetVisuals(_avatarData);
         }
 
+        private bool _headEnabled = true;
+        private bool _headVisible = true;
+
+        public void SetHeadVisible(bool visible) {
+            _headVisible = visible;
+            RefreshHead();
+        }
+
+        private void RefreshHead() {
+            _headTransform.gameObject.SetActive(_headEnabled && _headVisible);
+        }
+
         public void ApplySettings(BasicBodySettings basicBodySettings) {
-            _headTransform.gameObject.SetActive(basicBodySettings.HeadEnabled); 
+            _headEnabled = basicBodySettings.HeadEnabled;
+            RefreshHead();
             _bodyTransform.gameObject.SetActive(basicBodySettings.TorsoEnabled);
             _leftHandTransform.gameObject.SetActive(basicBodySettings.LeftHandEnabled);
             _rightHandTransform.gameObject.SetActive(basicBodySettings.RightHandEnabled);
