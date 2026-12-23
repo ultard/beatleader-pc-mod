@@ -18,6 +18,7 @@ using BeatLeader.Models;
 using BeatLeader.Models.AbstractReplay;
 using BeatLeader.UI.Replayer;
 using BeatLeader.UI.Replayer.Desktop;
+using BeatLeader.UI.Rendering;
 using IPA.Loader;
 
 namespace BeatLeader.Installers {
@@ -115,7 +116,7 @@ namespace BeatLeader.Installers {
             if (InputUtils.UsesFPFC) {
                 Container.Bind<ReplayerDesktopScreenSystem>().FromNewComponentOnNewGameObject().AsSingle();
                 Container.Bind<ReplayerDesktopViewController>().FromNewComponentAsViewController().AsSingle();
-                Container.Bind<ReplayerDesktopUIRenderer>().FromNewComponentOnNewGameObject().AsSingle().Lazy();
+                Container.Bind<BlurPostProcessCanvasRenderer>().FromNewComponentOnNewGameObject().AsSingle().NonLazy();
                 Container.Bind<ReplayerDesktopUIBinder>().FromNewComponentOnNewGameObject().AsSingle().NonLazy();
             } else {
                 Container.Bind<ReplayerFloatingViewController>().FromNewComponentAsViewController().AsSingle();
